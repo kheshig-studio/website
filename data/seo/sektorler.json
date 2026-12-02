@@ -1,0 +1,758 @@
+[
+{
+"slug": "abiye",
+"ad": "Abiye"
+},
+{
+"slug": "aksesuar",
+"ad": "Aksesuar"
+},
+{
+"slug": "aktar",
+"ad": "Aktar"
+},
+{
+"slug": "akucu",
+"ad": "Akücü"
+},
+{
+"slug": "akvaryum",
+"ad": "Akvaryum"
+},
+{
+"slug": "alcipan",
+"ad": "Alçıpan"
+},
+{
+"slug": "aluminyum-dograma",
+"ad": "Alüminyum Doğrama"
+},
+{
+"slug": "antikaci",
+"ad": "Antikacı"
+},
+{
+"slug": "arac-kaplama",
+"ad": "Araç Kaplama"
+},
+{
+"slug": "aricilik",
+"ad": "Arıcılık"
+},
+{
+"slug": "asansor",
+"ad": "Asansör"
+},
+{
+"slug": "av-malzemeleri",
+"ad": "Av Malzemeleri"
+},
+{
+"slug": "ayakkabi-tamiri",
+"ad": "Ayakkabı Tamiri"
+},
+{
+"slug": "ayakkabici",
+"ad": "Ayakkabıcı"
+},
+{
+"slug": "bakkal",
+"ad": "Bakkal"
+},
+{
+"slug": "berber",
+"ad": "Berber"
+},
+{
+"slug": "beyaz-esya",
+"ad": "Beyaz Eşya"
+},
+{
+"slug": "beyaz-esya-servisi",
+"ad": "Beyaz Eşya Servisi"
+},
+{
+"slug": "bilgisayar-tamiri",
+"ad": "Bilgisayar Tamiri"
+},
+{
+"slug": "bisikletci",
+"ad": "Bisikletçi"
+},
+{
+"slug": "boya-badana",
+"ad": "Boya Badana"
+},
+{
+"slug": "bungalov",
+"ad": "Bungalov"
+},
+{
+"slug": "butik",
+"ad": "Butik"
+},
+{
+"slug": "cam-balkon",
+"ad": "Cam Balkon"
+},
+{
+"slug": "camci",
+"ad": "Camcı"
+},
+{
+"slug": "catering",
+"ad": "Catering"
+},
+{
+"slug": "cati-izolasyon",
+"ad": "Çatı İzolasyon"
+},
+{
+"slug": "celik-kapi",
+"ad": "Çelik Kapı"
+},
+{
+"slug": "cerceveci",
+"ad": "Çerçeveci"
+},
+{
+"slug": "cicekci",
+"ad": "Çiçekçi"
+},
+{
+"slug": "cig-kofte",
+"ad": "Çiğ Köfte"
+},
+{
+"slug": "cikmaci",
+"ad": "Çıkmacı"
+},
+{
+"slug": "cilingir",
+"ad": "Çilingir"
+},
+{
+"slug": "damatlik",
+"ad": "Damatlık"
+},
+{
+"slug": "dans-kursu",
+"ad": "Dans Kursu"
+},
+{
+"slug": "davetiye",
+"ad": "Davetiye"
+},
+{
+"slug": "demir-dograma",
+"ad": "Demir Doğrama"
+},
+{
+"slug": "dershane",
+"ad": "Dershane"
+},
+{
+"slug": "dil-kursu",
+"ad": "Dil Kursu"
+},
+{
+"slug": "dis-hekimi",
+"ad": "Diş Hekimi"
+},
+{
+"slug": "dis-laboratuvari",
+"ad": "Diş Laboratuvarı"
+},
+{
+"slug": "diyetisyen",
+"ad": "Diyetisyen"
+},
+{
+"slug": "dogalgaz-tesisati",
+"ad": "Doğalgaz Tesisatı"
+},
+{
+"slug": "donerci",
+"ad": "Dönerci"
+},
+{
+"slug": "dovme",
+"ad": "Dövme"
+},
+{
+"slug": "duvar-kagidi",
+"ad": "Duvar Kağıdı"
+},
+{
+"slug": "egzozcu",
+"ad": "Egzozcu"
+},
+{
+"slug": "elektrik",
+"ad": "Elektrik"
+},
+{
+"slug": "emlak",
+"ad": "Emlak"
+},
+{
+"slug": "etut-merkezi",
+"ad": "Etüt Merkezi"
+},
+{
+"slug": "evden-eve",
+"ad": "Evden Eve"
+},
+{
+"slug": "ferforje",
+"ad": "Ferforje"
+},
+{
+"slug": "firin",
+"ad": "Fırın"
+},
+{
+"slug": "fizyoterapist",
+"ad": "Fizyoterapist"
+},
+{
+"slug": "fotografci",
+"ad": "Fotoğrafçı"
+},
+{
+"slug": "gece-kulubu",
+"ad": "Gece Kulübü"
+},
+{
+"slug": "gelinlik",
+"ad": "Gelinlik"
+},
+{
+"slug": "geri-donusum",
+"ad": "Geri Dönüşüm"
+},
+{
+"slug": "giyim",
+"ad": "Giyim"
+},
+{
+"slug": "gumuscu",
+"ad": "Gümüşçü"
+},
+{
+"slug": "gunes-enerjisi",
+"ad": "Güneş Enerjisi"
+},
+{
+"slug": "guvenlik-kamerasi",
+"ad": "Güvenlik Kamerası"
+},
+{
+"slug": "guzellik-merkezi",
+"ad": "Güzellik Merkezi"
+},
+{
+"slug": "hafriyat",
+"ad": "Hafriyat"
+},
+{
+"slug": "hali-saha",
+"ad": "Halı Saha"
+},
+{
+"slug": "hali-yikama",
+"ad": "Halı Yıkama"
+},
+{
+"slug": "havuz",
+"ad": "Havuz"
+},
+{
+"slug": "hazir-beton",
+"ad": "Hazır Beton"
+},
+{
+"slug": "hediyelik-esya",
+"ad": "Hediyelik Eşya"
+},
+{
+"slug": "hirdavat",
+"ad": "Hırdavat"
+},
+{
+"slug": "hurdaci",
+"ad": "Hurdacı"
+},
+{
+"slug": "ic-mimar",
+"ad": "İç Mimar"
+},
+{
+"slug": "ikinci-el-esya",
+"ad": "İkinci El Eşya"
+},
+{
+"slug": "ilaclama",
+"ad": "İlaçlama"
+},
+{
+"slug": "insaat",
+"ad": "İnşaat"
+},
+{
+"slug": "is-makinesi-kiralama",
+"ad": "İş Makinesi Kiralama"
+},
+{
+"slug": "isitme-cihazi",
+"ad": "İşitme Cihazı"
+},
+{
+"slug": "iskele",
+"ad": "İskele"
+},
+{
+"slug": "jenerator",
+"ad": "Jeneratör"
+},
+{
+"slug": "kafe",
+"ad": "Kafe"
+},
+{
+"slug": "kaporta",
+"ad": "Kaporta"
+},
+{
+"slug": "kasap",
+"ad": "Kasap"
+},
+{
+"slug": "kaynakci",
+"ad": "Kaynakçı"
+},
+{
+"slug": "kebapci",
+"ad": "Kebapçı"
+},
+{
+"slug": "kereste",
+"ad": "Kereste"
+},
+{
+"slug": "kirtasiye",
+"ad": "Kırtasiye"
+},
+{
+"slug": "kitapci",
+"ad": "Kitapçı"
+},
+{
+"slug": "klima-servisi",
+"ad": "Klima Servisi"
+},
+{
+"slug": "koltuk-yikama",
+"ad": "Koltuk Yıkama"
+},
+{
+"slug": "kombi-servisi",
+"ad": "Kombi Servisi"
+},
+{
+"slug": "konteyner",
+"ad": "Konteyner"
+},
+{
+"slug": "kuafor",
+"ad": "Kuaför"
+},
+{
+"slug": "kuruyemis",
+"ad": "Kuruyemiş"
+},
+{
+"slug": "kuyumcu",
+"ad": "Kuyumcu"
+},
+{
+"slug": "lastik-tamiri",
+"ad": "Lastik Tamiri"
+},
+{
+"slug": "lojistik",
+"ad": "Lojistik"
+},
+{
+"slug": "lokanta",
+"ad": "Lokanta"
+},
+{
+"slug": "lpg-donusum",
+"ad": "LPG Dönüşüm"
+},
+{
+"slug": "makine-imalat",
+"ad": "Makine İmalat"
+},
+{
+"slug": "mali-musavir",
+"ad": "Mali Müşavir"
+},
+{
+"slug": "manav",
+"ad": "Manav"
+},
+{
+"slug": "mantolama",
+"ad": "Mantolama"
+},
+{
+"slug": "marangoz",
+"ad": "Marangoz"
+},
+{
+"slug": "market",
+"ad": "Market"
+},
+{
+"slug": "matbaa",
+"ad": "Matbaa"
+},
+{
+"slug": "mermerci",
+"ad": "Mermerci"
+},
+{
+"slug": "mimarlik-ofisi",
+"ad": "Mimarlık Ofisi"
+},
+{
+"slug": "minibus-kiralama",
+"ad": "Minibüs Kiralama"
+},
+{
+"slug": "mobilya",
+"ad": "Mobilya"
+},
+{
+"slug": "moto-kurye",
+"ad": "Moto Kurye"
+},
+{
+"slug": "motosiklet-tamircisi",
+"ad": "Motosiklet Tamircisi"
+},
+{
+"slug": "mutfak-dolabi",
+"ad": "Mutfak Dolabı"
+},
+{
+"slug": "muzik-kursu",
+"ad": "Müzik Kursu"
+},
+{
+"slug": "nakliye",
+"ad": "Nakliye"
+},
+{
+"slug": "optik",
+"ad": "Optik"
+},
+{
+"slug": "organizasyon",
+"ad": "Organizasyon"
+},
+{
+"slug": "ortopedi",
+"ad": "Ortopedi"
+},
+{
+"slug": "oto-aksesuar",
+"ad": "Oto Aksesuar"
+},
+{
+"slug": "oto-beyin-tamiri",
+"ad": "Oto Beyin Tamiri"
+},
+{
+"slug": "oto-boya",
+"ad": "Oto Boya"
+},
+{
+"slug": "oto-cam-filmi",
+"ad": "Oto Cam Filmi"
+},
+{
+"slug": "oto-camci",
+"ad": "Oto Camcı"
+},
+{
+"slug": "oto-doseme",
+"ad": "Oto Döşeme"
+},
+{
+"slug": "oto-ekspertiz",
+"ad": "Oto Ekspertiz"
+},
+{
+"slug": "oto-elektrikci",
+"ad": "Oto Elektrikçi"
+},
+{
+"slug": "oto-galeri",
+"ad": "Oto Galeri"
+},
+{
+"slug": "oto-kilitci",
+"ad": "Oto Kilitçi"
+},
+{
+"slug": "oto-klima",
+"ad": "Oto Klima"
+},
+{
+"slug": "oto-kuafor",
+"ad": "Oto Kuaför"
+},
+{
+"slug": "oto-kurtarma",
+"ad": "Oto Kurtarma"
+},
+{
+"slug": "oto-lastik",
+"ad": "Oto Lastik"
+},
+{
+"slug": "oto-mekanik",
+"ad": "Oto Mekanik"
+},
+{
+"slug": "oto-servis",
+"ad": "Oto Servis"
+},
+{
+"slug": "oto-tamir",
+"ad": "Oto Tamir"
+},
+{
+"slug": "oto-yikama",
+"ad": "Oto Yıkama"
+},
+{
+"slug": "oyuncakci",
+"ad": "Oyuncakçı"
+},
+{
+"slug": "ozel-ders",
+"ad": "Özel Ders"
+},
+{
+"slug": "ozel-doktor",
+"ad": "Özel Doktor"
+},
+{
+"slug": "palet",
+"ad": "Palet"
+},
+{
+"slug": "panjur",
+"ad": "Panjur"
+},
+{
+"slug": "parfumeri",
+"ad": "Parfümeri"
+},
+{
+"slug": "parke",
+"ad": "Parke"
+},
+{
+"slug": "perdeci",
+"ad": "Perdeci"
+},
+{
+"slug": "pet-shop",
+"ad": "Pet Shop"
+},
+{
+"slug": "peynirci",
+"ad": "Peynirci"
+},
+{
+"slug": "peyzaj",
+"ad": "Peyzaj"
+},
+{
+"slug": "pideci",
+"ad": "Pideci"
+},
+{
+"slug": "prefabrik",
+"ad": "Prefabrik"
+},
+{
+"slug": "psikolog",
+"ad": "Psikolog"
+},
+{
+"slug": "pvc-kapi-pencere",
+"ad": "PVC Kapı Pencere"
+},
+{
+"slug": "rent-a-car",
+"ad": "Rent a Car"
+},
+{
+"slug": "restoran",
+"ad": "Restoran"
+},
+{
+"slug": "rot-balans",
+"ad": "Rot Balans"
+},
+{
+"slug": "saatci",
+"ad": "Saatçi"
+},
+{
+"slug": "sandvic",
+"ad": "Sandviç"
+},
+{
+"slug": "sarkuteri",
+"ad": "Şarküteri"
+},
+{
+"slug": "seracilik",
+"ad": "Seracılık"
+},
+{
+"slug": "seramik",
+"ad": "Seramik"
+},
+{
+"slug": "servis-tasimaciligi",
+"ad": "Servis Taşımacılığı"
+},
+{
+"slug": "sigorta-acentesi",
+"ad": "Sigorta Acentesi"
+},
+{
+"slug": "spor-magazasi",
+"ad": "Spor Mağazası"
+},
+{
+"slug": "su-aritma",
+"ad": "Su Arıtma"
+},
+{
+"slug": "su-kuyusu",
+"ad": "Su Kuyusu"
+},
+{
+"slug": "surucu-kursu",
+"ad": "Sürücü Kursu"
+},
+{
+"slug": "tabela",
+"ad": "Tabela"
+},
+{
+"slug": "tadilat",
+"ad": "Tadilat"
+},
+{
+"slug": "taksi",
+"ad": "Taksi"
+},
+{
+"slug": "tarim-makineleri",
+"ad": "Tarım Makineleri"
+},
+{
+"slug": "tasarim",
+"ad": "Tasarım"
+},
+{
+"slug": "tekel-bayi",
+"ad": "Tekel Bayi"
+},
+{
+"slug": "tekstil-atolyesi",
+"ad": "Tekstil Atölyesi"
+},
+{
+"slug": "telefoncu",
+"ad": "Telefoncu"
+},
+{
+"slug": "temizlik",
+"ad": "Temizlik"
+},
+{
+"slug": "tente-branda",
+"ad": "Tente Branda"
+},
+{
+"slug": "tesisatci",
+"ad": "Tesisatçı"
+},
+{
+"slug": "toptanci",
+"ad": "Toptancı"
+},
+{
+"slug": "torna-atolyesi",
+"ad": "Torna Atölyesi"
+},
+{
+"slug": "tuhafiye",
+"ad": "Tuhafiye"
+},
+{
+"slug": "turizm-acentesi",
+"ad": "Turizm Acentesi"
+},
+{
+"slug": "uydu-anten",
+"ad": "Uydu Anten"
+},
+{
+"slug": "veteriner",
+"ad": "Veteriner"
+},
+{
+"slug": "vinc-kiralama",
+"ad": "Vinç Kiralama"
+},
+{
+"slug": "yangin-sondurme",
+"ad": "Yangın Söndürme"
+},
+{
+"slug": "yapi-market",
+"ad": "Yapı Market"
+},
+{
+"slug": "yedek-parca",
+"ad": "Yedek Parça"
+},
+{
+"slug": "yem-bayii",
+"ad": "Yem Bayii"
+},
+{
+"slug": "yemek",
+"ad": "Yemek"
+},
+{
+"slug": "yuzme-kursu",
+"ad": "Yüzme Kursu"
+},
+{
+"slug": "zuccaciye",
+"ad": "Züccaciye"
+}
+]

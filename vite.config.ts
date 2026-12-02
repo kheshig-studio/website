@@ -3,6 +3,7 @@ import { fileURLToPath, URL } from "node:url"
 import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig, minify, transformWithOxc, type Plugin } from "vite"
+import { seoSayfalari } from "./seo-sayfalari.ts"
 
 const page = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 
@@ -83,11 +84,14 @@ function tweetSilTool(): Plugin {
   }
 }
 
+/** İl+sektör SEO sayfası sayısı (firma sayısı en büyük olanlar). Sonuçlara göre artır. */
+const MAX_SAYFA = 300
+
 // Çok sayfalı site: her sayfa kendi klasöründe gerçek bir index.html.
 // GitHub Pages /hakkimda/ adresini hakkimda/index.html olarak sunar.
 // Yeni sayfa eklerken buraya da bir satır ekle.
 export default defineConfig({
-  plugins: [react(), tailwindcss(), tweetSilTool(), analytics(), themeBoot()],
+  plugins: [react(), tailwindcss(), tweetSilTool(), analytics(), themeBoot(), seoSayfalari({ maxSayfa: MAX_SAYFA })],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
@@ -106,6 +110,8 @@ export default defineConfig({
         firmalistesi: page("./firma-listesi/index.html"),
         ornekisler: page("./ornek-isler/index.html"),
         ornek: page("./ornek/index.html"),
+        // /liste/ altındaki il ve sektör sayfalarının şablonu (seo-sayfalari.ts)
+        liste: page("./liste/index.html"),
         // İngilizce site: aynı bileşenler, <html lang="en">
         en_home: page("./en/index.html"),
         en_products: page("./en/products/index.html"),

@@ -227,7 +227,8 @@ function Footer() {
           <Label className="mb-1 text-night-soft">Site</Label>
           <a className={link} href={href("products")}>{t("Satılık programlar", "Products")}</a>
           <a className={link} href={href("products", "ucretsiz")}>{t("Ücretsiz programlar", "Free tools")}</a>
-          <a className={link} href={href("leads")}>{t("Firma listeleri", "Business lists")}</a>
+          <a className={link} href={href("leads")}>{t("Firma Listesi", "Business Leads")}</a>
+          {!isEn && <a className={link} href="/liste/">Firma listeleri</a>}
           <a className={link} href={href("cases")}>{t("Örnek işler", "Case studies")}</a>
           <a className={link} href={href("games")}>{t("Oyunlar", "Games")}</a>
           <a className={link} href={href("about")}>{t("Hakkımda", "About")}</a>

@@ -112,7 +112,16 @@ const SEKTOR_ADLARI = [
   "Dershane", "Otel", "Pansiyon", "Turizm acentesi", "Kargo şubesi", "Lojistik firması",
 ]
 
-export const SEKTORLER = SEKTOR_ADLARI.map((ad) => ({ ad, slug: slugify(ad) }))
+/* Veritabanındaki sektörler (scripts/seo_veri_uret.py üretir). SEO sayfalarından
+   ?sektor=oto-galeri ile gelindiğinde formda doğru adın görünmesi için birleştirilir. */
+import VERI_SEKTORLERI from "../../data/seo/sektorler.json"
+
+export const SEKTORLER = (() => {
+  const m = new Map<string, string>()
+  for (const ad of SEKTOR_ADLARI) m.set(slugify(ad), ad)
+  for (const s of VERI_SEKTORLERI as Array<{ slug: string; ad: string }>) if (!m.has(s.slug)) m.set(s.slug, s.ad)
+  return [...m].map(([slug, ad]) => ({ ad, slug })).sort((a, b) => a.ad.localeCompare(b.ad, "tr"))
+})()
 
 /* Sayfadaki 5 satırlık önizleme. İsimler uydurma, telefonlar maskeli. */
 export const ORNEK_SATIRLAR = [
