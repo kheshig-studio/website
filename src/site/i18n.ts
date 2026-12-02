@@ -20,6 +20,7 @@ export const ROUTES = {
   games: ["/oyunlar/", "/en/games/"],
   about: ["/hakkimda/", "/en/about/"],
   contact: ["/iletisim/", "/en/contact/"],
+  leads: ["/firma-listesi/", "/en/business-lists/"],
 } as const
 
 export type Route = keyof typeof ROUTES

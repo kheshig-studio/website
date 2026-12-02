@@ -42,7 +42,7 @@ function Shelf() {
     // Raf yalnızca neler olduğunu gösterir; fiyatlar Ürünler sayfasında.
     ...[...PAID, ...FREE].map((raw) => {
       const p = localProduct(raw, isEn)
-      return { key: p.slug, name: p.name, kind: p.kind, href: href("products", p.slug) }
+      return { key: p.slug, name: p.name, kind: p.kind, href: p.page ? href(p.page) : href("products", p.slug) }
     }),
     ...GAMES.map((raw) => {
       const g = localGame(raw, isEn)

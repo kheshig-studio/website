@@ -103,6 +103,7 @@ export default defineConfig({
         hakkimda: page("./hakkimda/index.html"),
         iletisim: page("./iletisim/index.html"),
         tweetsil: page("./tweet-sil/index.html"),
+        firmalistesi: page("./firma-listesi/index.html"),
         // İngilizce site: aynı bileşenler, <html lang="en">
         en_home: page("./en/index.html"),
         en_products: page("./en/products/index.html"),
@@ -110,6 +111,7 @@ export default defineConfig({
         en_games: page("./en/games/index.html"),
         en_about: page("./en/about/index.html"),
         en_contact: page("./en/contact/index.html"),
+        en_leads: page("./en/business-lists/index.html"),
         notfound: page("./404.html"),
       },
     },

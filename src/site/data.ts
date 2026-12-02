@@ -4,6 +4,8 @@
    Kural: uydurma fiyat ve şişirilmiş sayı yazılmaz.
    ───────────────────────────────────────────────────────────── */
 
+import { ROUTES, type Route } from "./i18n"
+
 export const EMAIL = "muhammetdiktepeee@gmail.com"
 
 export const LINKS = {
@@ -57,6 +59,8 @@ export type Product = {
   /** Shopier ürün linki. Doluysa "Satın al" doğrudan ödemeye gider;
       ödeme sonrası key otomatik üretilip müşteriye maillenir. */
   buy?: string
+  /** Ürünün sitede kendi sayfası varsa (i18n ROUTES anahtarı). Kart ve raf oraya gider. */
+  page?: Route
   /** Uygulamanın gerçek ekran görüntüsü (public/gorseller/). */
   image?: { src: string; alt: string; width: number; height: number }
   cta?: string
@@ -88,7 +92,8 @@ export const PAID: Product[] = [
       "20 satırlık örnek ücretsiz",
     ],
     price: "750 ₺'den",
-    cta: "Örnek iste",
+    cta: "Fiyatlar ve sipariş",
+    page: "leads",
     image: {
       src: "/gorseller/firma-listesi.webp",
       alt: "Örnek Excel görünümü: firma adı, kategori, telefon, ilçe, web sitesi ve puan sütunları; web sitesi olmayan firmalar kırmızıyla işaretli. Firma adları temsilî, telefonlar gizli.",
@@ -109,7 +114,7 @@ export const PAID: Product[] = [
         "Free 20-row sample",
       ],
       price: "from ₺750",
-      cta: "Ask for a sample",
+      cta: "Prices & order",
     },
   },
   {
@@ -298,6 +303,7 @@ export const FREE: Product[] = [
 ]
 
 export function productHref(p: Product, en = false) {
+  if (p.page) return ROUTES[p.page][en ? 1 : 0]
   return (
     p.buy ??
     p.href ??
