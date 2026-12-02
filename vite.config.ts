@@ -105,6 +105,7 @@ export default defineConfig({
         tweetsil: page("./tweet-sil/index.html"),
         firmalistesi: page("./firma-listesi/index.html"),
         ornekisler: page("./ornek-isler/index.html"),
+        ornek: page("./ornek/index.html"),
         // İngilizce site: aynı bileşenler, <html lang="en">
         en_home: page("./en/index.html"),
         en_products: page("./en/products/index.html"),
@@ -114,6 +115,7 @@ export default defineConfig({
         en_contact: page("./en/contact/index.html"),
         en_leads: page("./en/business-lists/index.html"),
         en_cases: page("./en/case-studies/index.html"),
+        en_sample: page("./en/sample/index.html"),
         notfound: page("./404.html"),
       },
     },
