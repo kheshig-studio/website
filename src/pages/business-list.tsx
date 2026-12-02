@@ -3,9 +3,11 @@ import { mount } from "@/site/mount"
 import { Layout } from "@/site/Layout"
 import { Arrow, Button, Container, Label, PageHeader, cx } from "@/site/ui"
 import { EMAIL } from "@/site/data"
+import { CASES } from "@/site/cases"
+import { CaseCard } from "@/site/cards"
 import { sendForm } from "@/site/api"
 import { FIRMA_LISTESI, ILLER, ORNEK_SATIRLAR, SEKTORLER, shopierReady, type Tier } from "@/site/firma-listesi"
-import { isEn, t } from "@/site/i18n"
+import { href, isEn, t } from "@/site/i18n"
 
 const TIERS: Tier[] = FIRMA_LISTESI.tiers
 const SAMPLE = "ornek" as const
@@ -488,7 +490,7 @@ function BusinessList() {
       </Container>
 
       {/* ── sipariş ──────────────────────────── */}
-      <Container className="pb-20 pt-20 sm:pb-28 sm:pt-24">
+      <Container className="pb-16 pt-20 sm:pb-20 sm:pt-24">
         <div id="siparis" className="grid scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <section className="relative rounded-2xl bg-night p-6 text-on-night sm:p-10">
             <Label className="text-night-soft">{t("Sipariş ve örnek", "Order or sample")}</Label>
@@ -530,6 +532,26 @@ function BusinessList() {
               </p>
             </section>
           </aside>
+        </div>
+      </Container>
+
+      {/* ── örnek işler ──────────────────────── */}
+      <Container className="border-t border-line pb-20 pt-16 sm:pb-28 sm:pt-20">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Label className="text-brand">{t("Örnek işler", "Case studies")}</Label>
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.03em] sm:text-5xl">{t("Teslim edilmiş listeler.", "Lists already delivered.")}</h2>
+          </div>
+          <a href={href("cases")} className="inline-flex items-center gap-2 text-[15px] font-medium underline-offset-4 hover:underline">
+            {t("Tüm örnek işler", "All case studies")} <Arrow />
+          </a>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {CASES.filter((c) => c.relatedTo?.includes("leads"))
+            .slice(0, 2)
+            .map((c) => (
+              <CaseCard key={c.slug} c={{ ...c, link: undefined }} />
+            ))}
         </div>
       </Container>
     </Layout>

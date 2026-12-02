@@ -228,6 +228,7 @@ function Footer() {
           <a className={link} href={href("products")}>{t("Satılık programlar", "Products")}</a>
           <a className={link} href={href("products", "ucretsiz")}>{t("Ücretsiz programlar", "Free tools")}</a>
           <a className={link} href={href("leads")}>{t("Firma listeleri", "Business lists")}</a>
+          <a className={link} href={href("cases")}>{t("Örnek işler", "Case studies")}</a>
           <a className={link} href={href("games")}>{t("Oyunlar", "Games")}</a>
           <a className={link} href={href("about")}>{t("Hakkımda", "About")}</a>
         </div>

@@ -21,6 +21,7 @@ export const ROUTES = {
   about: ["/hakkimda/", "/en/about/"],
   contact: ["/iletisim/", "/en/contact/"],
   leads: ["/firma-listesi/", "/en/business-lists/"],
+  cases: ["/ornek-isler/", "/en/case-studies/"],
 } as const
 
 export type Route = keyof typeof ROUTES

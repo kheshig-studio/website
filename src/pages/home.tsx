@@ -2,6 +2,8 @@ import { mount } from "@/site/mount"
 import { Layout } from "@/site/Layout"
 import { Arrow, Button, Container, Label } from "@/site/ui"
 import { FREE, GAMES, LINKS, PAID, PROOF, localGame, localProduct } from "@/site/data"
+import { CASES } from "@/site/cases"
+import { CaseCard } from "@/site/cards"
 import { href, isEn, t } from "@/site/i18n"
 
 const SERVICES = [
@@ -136,6 +138,30 @@ function Home() {
                 <p className="mt-3 leading-relaxed text-ink-soft">{s.text}</p>
               </div>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ── örnek işler ──────────────────────── */}
+      <section className="border-b border-line">
+        <Container className="py-20 sm:py-28">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Label className="text-brand">{t("Örnek işler", "Case studies")}</Label>
+              <h2 className="mt-5 max-w-2xl text-4xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-6xl">
+                {t("Teslim edilenler.", "Recently delivered.")}
+              </h2>
+            </div>
+            <a href={href("cases")} className="inline-flex items-center gap-2 text-[15px] font-medium underline-offset-4 hover:underline">
+              {t("Tüm örnek işler", "All case studies")} <Arrow />
+            </a>
+          </div>
+          <div className="mt-14 grid gap-5 lg:grid-cols-3">
+            {CASES.filter((c) => c.home)
+              .slice(0, 3)
+              .map((c) => (
+                <CaseCard key={c.slug} c={c} />
+              ))}
           </div>
         </Container>
       </section>

@@ -1,6 +1,45 @@
 import { Arrow, Label, cx } from "./ui"
 import { GAME_STATUS_EN, localGame, localProduct, productHref, type Game, type Product } from "./data"
-import { isEn, t } from "./i18n"
+import { href, isEn, t } from "./i18n"
+import type { CaseStudy } from "./cases"
+
+/* ── Örnek iş kartı ─────────────────────────────────────── */
+
+export function CaseCard({ c }: { c: CaseStudy }) {
+  const link = c.link ? href(c.link.route, c.link.hash) : null
+  return (
+    <article id={c.slug} className="flex scroll-mt-24 flex-col rounded-2xl border border-line bg-card p-6 sm:p-8">
+      <Label className="text-ink-soft">{t(c.sector, c.sectorEn)}</Label>
+      <h3 className="mt-5 text-2xl font-bold tracking-[-0.02em] sm:text-3xl">{t(c.title, c.titleEn)}</h3>
+      <dl className="mt-6 flex flex-wrap gap-x-7 gap-y-5 border-y border-line py-5">
+        {c.stats.map((s) => (
+          <div key={s.label} className="flex max-w-[11rem] flex-col gap-1">
+            <dt className="order-2 text-sm leading-snug text-ink-soft">{t(s.label, s.labelEn)}</dt>
+            <dd className="order-1 whitespace-nowrap font-display text-2xl font-bold leading-tight tracking-[-0.02em]">{t(s.value, s.valueEn ?? s.value)}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-6 flex flex-col gap-4 text-[15px] leading-relaxed">
+        <p>
+          <span className="font-semibold">{t("İstenen: ", "The brief: ")}</span>
+          <span className="text-ink-soft">{t(c.problem, c.problemEn)}</span>
+        </p>
+        <p>
+          <span className="font-semibold">{t("Yapılan: ", "What was done: ")}</span>
+          <span className="text-ink-soft">{t(c.solution, c.solutionEn)}</span>
+        </p>
+      </div>
+      {link && c.link && (
+        <a
+          href={link}
+          className="mt-auto inline-flex items-center gap-2 self-start pt-7 text-[15px] font-medium underline-offset-4 hover:underline"
+        >
+          {t(c.link.label, c.link.labelEn)} <Arrow />
+        </a>
+      )}
+    </article>
+  )
+}
 
 export function ProductCard({ p: raw, free }: { p: Product; free?: boolean }) {
   const p = localProduct(raw, isEn)
