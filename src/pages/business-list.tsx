@@ -42,13 +42,13 @@ const COLUMNS = t(
 
 const FACTS = t(
   [
-    ["81 il · 207 sektör", "İstediğiniz il ve sektör, Excel dosyası olarak."],
+    ["81 il · 189 sektör", "İstediğiniz il ve sektör, Excel dosyası olarak."],
     ["~3 kat kayıt", "İlçe ilçe tarandığı için tek aramaya göre yaklaşık 3 kat fazla firma."],
     ["Tekrarsız", "Aynı ad ve adresteki kayıtlar temizlenmiş."],
     ["Sitesizler işaretli", "Web sitesi olmayan firmalar ayrı sütunda; isterseniz yalnızca onlar."],
   ],
   [
-    ["81 provinces · 207 sectors", "Any Turkish province and sector, as an Excel file."],
+    ["81 provinces · 189 sectors", "Any Turkish province and sector, as an Excel file."],
     ["~3× the records", "Scanned district by district: about 3× more businesses than a single search."],
     ["No duplicates", "Records with the same name and address are removed."],
     ["No-website flag", "Businesses without a website are marked; you can ask for only those."],
@@ -385,8 +385,8 @@ function BusinessList() {
         label={t("Firma Listesi", "Business Leads")}
         title={t("Telefonlu firma listesi, Excel'de.", "Turkish business lists with phone numbers, in Excel.")}
         intro={t(
-          "Google Haritalar'dan derlenmiş; 81 il ve 207 sektör. İlçe ilçe tarandığı için tek aramaya göre yaklaşık 3 kat fazla kayıt. Tekrarlar ad ve adrese göre temizlenmiş, web sitesi olmayan firmalar ayrı sütunda işaretli.",
-          "Compiled from Google Maps across 81 provinces and 207 sectors. Scanned district by district, so about 3× more records than a single search. Duplicates removed by name and address; businesses without a website are flagged in their own column.",
+          "Google Haritalar'dan derlenmiş; 81 il ve 189 sektör. İlçe ilçe tarandığı için tek aramaya göre yaklaşık 3 kat fazla kayıt. Tekrarlar ad ve adrese göre temizlenmiş, web sitesi olmayan firmalar ayrı sütunda işaretli.",
+          "Compiled from Google Maps across 81 provinces and 189 sectors. Scanned district by district, so about 3× more records than a single search. Duplicates removed by name and address; businesses without a website are flagged in their own column.",
         )}
       />
       <Container className="flex flex-wrap gap-3 pt-8">

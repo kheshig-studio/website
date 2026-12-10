@@ -3,7 +3,7 @@ SEO sayfaları için veri üretir: SQLite veritabanından (tablo: kayit) il ve s
 bazında sayıları çıkarır, data/seo/ altına iki JSON yazar.
 
 Kullanım:
-    python scripts/seo_veri_uret.py "C:/Users/ouzhn/OneDrive/Desktop/googlemapsbot/veri/havuz.db"
+    python scripts/seo_veri_uret.py "C:/Users/ouzhn/OneDrive/Desktop/İş/googlemapsbot/veri/havuz.db"
 
 Çıktılar:
     data/seo/listeler.json   build sırasında sayfaları üretmek için (ayrıntı: data/seo/README.md)

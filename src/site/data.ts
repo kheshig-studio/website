@@ -85,7 +85,7 @@ export const PAID: Product[] = [
     kind: "Veri",
     tagline: "Sektör ve şehir seçin, telefonlu firma listesi Excel'de gelsin.",
     description:
-      "81 il, 207 sektör. Google Haritalar'dan firma adı, telefon, adres ve web sitesi durumu tek bir Excel dosyasında. Web sitesi olmayan firmalar ayrıca süzülür — web tasarım satanlar için hazır müşteri listesi.",
+      "81 il, 189 sektör. Google Haritalar'dan firma adı, telefon, adres ve web sitesi durumu tek bir Excel dosyasında. Web sitesi olmayan firmalar ayrıca süzülür — web tasarım satanlar için hazır müşteri listesi.",
     features: [
       "İlçe ilçe tarama: tek aramaya göre ~3 kat fazla kayıt",
       "Ad + adrese göre tekrarlar temizlenmiş",
@@ -107,7 +107,7 @@ export const PAID: Product[] = [
       kind: "Data",
       tagline: "Pick a sector and a city; get a business list with phone numbers in Excel.",
       description:
-        "81 Turkish provinces, 207 sectors. Business name, phone, address and website status from Google Maps in one Excel file. Businesses without a website are filtered out separately — a ready lead list for web designers selling in Turkey.",
+        "81 Turkish provinces, 189 sectors. Business name, phone, address and website status from Google Maps in one Excel file. Businesses without a website are filtered out separately — a ready lead list for web designers selling in Turkey.",
       features: [
         "District-by-district scan: ~3× more records than a single search",
         "Duplicates removed by name + address",

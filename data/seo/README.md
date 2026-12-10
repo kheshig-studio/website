@@ -6,7 +6,7 @@
 ## Güncelleme
 
 ```
-python scripts/seo_veri_uret.py "C:/Users/ouzhn/OneDrive/Desktop/googlemapsbot/veri/havuz.db"
+python scripts/seo_veri_uret.py "C:/Users/ouzhn/OneDrive/Desktop/İş/googlemapsbot/veri/havuz.db"
 npm run build
 ```
 
