@@ -11,7 +11,8 @@ npm run build
 ```
 
 Betik veritabanını salt okunur açar. Kaç il+sektör sayfası üretileceği `vite.config.ts`
-içindeki `MAX_SAYFA` ile ayarlanır (firma sayısı en büyük olanlar seçilir).
+içindeki `MAX_SAYFA` ile ayarlanır: önce her ilin en büyük 5 kombinasyonu (`src/seo/model.ts`,
+`IL_BASI`), kalan yer Türkiye genelinde firma sayısı en büyük olanlarla dolar.
 
 ## listeler.json
 

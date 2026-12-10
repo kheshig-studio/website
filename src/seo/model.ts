@@ -56,11 +56,37 @@ export const sektorPath = (sektor: string) => `${KOK}sektor/${sektor}/`
 const SEKTOR_ESIK = 100
 const LINK_SAYISI = 12
 
+/** Her ilden en az bu kadar il+sektör sayfası (o ilde 20+ firmalı kombinasyon varsa). */
+const IL_BASI = 5
+
+/**
+ * Hangi il+sektör kombinasyonlarının sayfası olacağı: önce her ilin en büyük IL_BASI
+ * kombinasyonu (81 il × 5 = en fazla 405), kalan yer maxSayfa'ya kadar Türkiye genelinde
+ * firma sayısı en büyük olanlarla dolar. maxSayfa il kotasından küçükse kota yine korunur.
+ * Sonuç büyükten küçüğe sıralıdır.
+ */
+function kombiSec(hepsi: Kombinasyon[], max: number): Kombinasyon[] {
+  const sayac = new Map<string, number>()
+  const secilen = new Set<Kombinasyon>()
+  // hepsi büyükten küçüğe sıralı: her ilin ilk IL_BASI tanesi o ilin en büyükleri
+  for (const k of hepsi) {
+    const n = sayac.get(k.il_slug) ?? 0
+    if (n < IL_BASI) {
+      secilen.add(k)
+      sayac.set(k.il_slug, n + 1)
+    }
+  }
+  for (const k of hepsi) {
+    if (secilen.size >= max) break
+    secilen.add(k)
+  }
+  return hepsi.filter((k) => secilen.has(k))
+}
+
 export function buildPages(v: ListeVerisi, opts: { maxSayfa: number }): Sayfa[] {
   const ay = v.kombinasyonlar.reduce((m, k) => (k.guncelleme > m ? k.guncelleme : m), "")
 
-  // Kombinasyonlar zaten firma sayısına göre sıralı; en büyük maxSayfa tanesinin sayfası olur.
-  const secilen = v.kombinasyonlar.slice(0, Math.max(0, opts.maxSayfa))
+  const secilen = kombiSec(v.kombinasyonlar, opts.maxSayfa)
   const kombiVar = new Set(secilen.map((k) => `${k.il_slug}/${k.sektor_slug}`))
 
   const ilKombi = new Map<string, Kombinasyon[]>()

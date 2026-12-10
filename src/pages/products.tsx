@@ -3,7 +3,7 @@ import { Layout } from "@/site/Layout"
 import { Arrow, Container, Label, PageHeader } from "@/site/ui"
 import { ProductCard } from "@/site/cards"
 import { FREE, LINKS, PAID } from "@/site/data"
-import { href, t } from "@/site/i18n"
+import { href, isEn, t } from "@/site/i18n"
 
 const hasCheckout = PAID.some((p) => p.buy)
 
@@ -44,6 +44,14 @@ function Products() {
             {text}
           </a>
         ))}
+        {isEn && (
+          <a
+            href={href("b2b")}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink bg-ink px-4 text-[15px] font-medium text-paper transition-colors hover:bg-brand"
+          >
+            B2B lead lists, any country <Arrow />
+          </a>
+        )}
       </Container>
 
       {/* ── satılık ─────────────────────────── */}

@@ -10,7 +10,7 @@ import { createServer, type Plugin } from "vite"
  * böylece içerik JavaScript'siz de HTML'de hazır olur. Şablon, build'in
  * liste/index.html çıktısıdır (CSS ve JS bağlantıları onda).
  *
- * maxSayfa: kaç il+sektör sayfası üretileceği (firma sayısı en büyük olanlar).
+ * maxSayfa: kaç il+sektör sayfası üretileceği (her ilden en büyük 5, kalanı Türkiye geneli en büyükler).
  * İl ve sektör genel sayfaları bu sınırın dışında, her zaman üretilir.
  */
 export function seoSayfalari({ maxSayfa }: { maxSayfa: number }): Plugin {

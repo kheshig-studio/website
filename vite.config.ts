@@ -84,8 +84,8 @@ function tweetSilTool(): Plugin {
   }
 }
 
-/** İl+sektör SEO sayfası sayısı (firma sayısı en büyük olanlar). Sonuçlara göre artır. */
-const MAX_SAYFA = 300
+/** İl+sektör SEO sayfası sayısı: her ilden en büyük 5 (en fazla 405), kalanı Türkiye geneli en büyükler. */
+const MAX_SAYFA = 500
 
 // Çok sayfalı site: her sayfa kendi klasöründe gerçek bir index.html.
 // GitHub Pages /hakkimda/ adresini hakkimda/index.html olarak sunar.
@@ -122,6 +122,7 @@ export default defineConfig({
         en_leads: page("./en/business-lists/index.html"),
         en_cases: page("./en/case-studies/index.html"),
         en_sample: page("./en/sample/index.html"),
+        en_b2b: page("./en/b2b-lead-lists/index.html"),
         notfound: page("./404.html"),
       },
     },

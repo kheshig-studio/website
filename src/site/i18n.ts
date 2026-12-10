@@ -23,6 +23,8 @@ export const ROUTES = {
   leads: ["/firma-listesi/", "/en/business-lists/"],
   cases: ["/ornek-isler/", "/en/case-studies/"],
   sample: ["/ornek/", "/en/sample/"],
+  /** Yalnızca İngilizce; Türkçe karşılığı Firma Listesi */
+  b2b: ["/firma-listesi/", "/en/b2b-lead-lists/"],
 } as const
 
 export type Route = keyof typeof ROUTES

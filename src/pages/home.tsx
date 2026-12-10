@@ -92,8 +92,13 @@ function Home() {
               )}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button href={href("contact")}>
-                {t("Projeni anlat", "Tell me about your project")} <Arrow />
+              {isEn && (
+                <Button href={href("b2b")}>
+                  B2B lead lists <Arrow />
+                </Button>
+              )}
+              <Button href={href("contact")} variant={isEn ? "ghost" : "solid"}>
+                {t("Projeni anlat", "Tell me about your project")} {!isEn && <Arrow />}
               </Button>
               <Button href={href("products", "satilik")} variant="ghost">
                 {t("Ürünlere bak", "See products")}
