@@ -13,11 +13,13 @@ export const LINKS = {
   r10: "https://www.r10.net/profil/225601-kheshigstudio.html",
   github: "https://github.com/kheshig-studio",
   linkedin: "https://www.linkedin.com/in/muhammetdiktepe",
+  instagram: "https://www.instagram.com/kheshig.studio/",
+  x: "https://x.com/kheshigstudio",
 }
 
-/* Platformdaki gerçek sayılar (11/10/2026). Elle güncellenir. */
+/* Platformdaki gerçek sayılar (10/12/2026). Elle güncellenir. */
 export const PROOF = {
-  bionlukOrders: 18,
+  bionlukOrders: 29,
   bionlukRating: "5.0",
 }
 

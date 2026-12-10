@@ -240,6 +240,8 @@ function Footer() {
           <a className={link} href={LINKS.r10} target="_blank" rel="noreferrer noopener">R10</a>
           <a className={link} href={LINKS.github} target="_blank" rel="noreferrer noopener">GitHub</a>
           <a className={link} href={LINKS.linkedin} target="_blank" rel="noreferrer noopener">LinkedIn</a>
+          <a className={link} href={LINKS.instagram} target="_blank" rel="noreferrer noopener">Instagram</a>
+          <a className={link} href={LINKS.x} target="_blank" rel="noreferrer noopener">X (Twitter)</a>
         </div>
         <div className={col}>
           <Label className="mb-1 text-night-soft">{t("İletişim", "Contact")}</Label>
