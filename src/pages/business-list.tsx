@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react"
 import { mount } from "@/site/mount"
 import { Layout } from "@/site/Layout"
 import { Arrow, Button, Container, Label, PageHeader, cx } from "@/site/ui"
-import { EMAIL } from "@/site/data"
+import { EMAIL, LINKS, PROOF } from "@/site/data"
+import { SSS_EN, SSS_TR } from "@/site/sss"
 import { CASES } from "@/site/cases"
 import { CaseCard } from "@/site/cards"
 import { sendForm } from "@/site/api"
@@ -532,6 +533,59 @@ function BusinessList() {
               </p>
             </section>
           </aside>
+        </div>
+      </Container>
+
+      {/* ── güven + sss ───────────────────────── */}
+      <Container className="pb-16 sm:pb-20">
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+          <a href={LINKS.bionluk} target="_blank" rel="noreferrer noopener" className="bg-card p-6 transition-colors hover:bg-paper-deep sm:p-7">
+            <p className="font-display text-3xl font-bold tracking-[-0.02em]">★ {PROOF.bionlukRating}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+              {t(`Bionluk'ta ${PROOF.bionlukOrders} tamamlanmış sipariş`, `${PROOF.bionlukOrders} completed orders on Bionluk`)} <Arrow />
+            </p>
+          </a>
+          <div className="bg-card p-6 sm:p-7">
+            <p className="font-display text-3xl font-bold tracking-[-0.02em]">{t("20 satır", "20 rows")}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+              {t("Ücretsiz örnek: satın almadan önce veriyi görün.", "Free sample: see the data before you buy.")}
+            </p>
+          </div>
+          <div className="bg-card p-6 sm:p-7">
+            <p className="font-display text-3xl font-bold tracking-[-0.02em]">{t("Yazılı", "In writing")}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+              {t("Tüm iletişim form ve e-postayla; ne istediğiniz kayıtlı kalır.", "All communication by form and email, so your request stays on record.")}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <div>
+            <Label className="text-brand">{t("Sık sorulanlar", "FAQ")}</Label>
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.03em] sm:text-5xl">{t("Merak edilenler.", "Questions.")}</h2>
+            {!isEn && (
+              <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
+                Daha fazlası için{" "}
+                <a href="/rehber/" className="text-ink underline underline-offset-4">
+                  rehber yazılarına
+                </a>{" "}
+                bakın.
+              </p>
+            )}
+          </div>
+          <div className="divide-y divide-line rounded-2xl border border-line bg-card">
+            {(isEn ? SSS_EN : SSS_TR).map((q) => (
+              <details key={q.s} className="group px-6 py-5">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+                  {q.s}
+                  <span aria-hidden className="mt-0.5 text-ink-soft transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{q.c}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </Container>
 

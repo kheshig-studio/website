@@ -7,6 +7,7 @@
 
 ```
 python scripts/seo_veri_uret.py "C:/Users/ouzhn/OneDrive/Desktop/İş/googlemapsbot/veri/havuz.db"
+python scripts/og_uret.py
 npm run build
 ```
 

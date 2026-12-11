@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises"
+import { access, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises"
 import { join, resolve } from "node:path"
 import { createServer, type Plugin } from "vite"
 
@@ -12,6 +12,8 @@ import { createServer, type Plugin } from "vite"
  *
  * maxSayfa: kaç il+sektör sayfası üretileceği (her ilden en büyük 5, kalanı Türkiye geneli en büyükler).
  * İl ve sektör genel sayfaları bu sınırın dışında, her zaman üretilir.
+ *
+ * Aynı adımda /rehber/ yazıları da (src/rehber/) HTML olarak üretilir.
  */
 export function seoSayfalari({ maxSayfa }: { maxSayfa: number }): Plugin {
   let root = ""
@@ -38,13 +40,23 @@ export function seoSayfalari({ maxSayfa }: { maxSayfa: number }): Plugin {
         logLevel: "error",
       })
       let sayfalar: Array<{ path: string }> = []
+      let rehberSayisi = 0
       try {
         const mod = await server.ssrLoadModule("/src/seo/render.tsx")
         sayfalar = mod.buildPages(veri, { maxSayfa })
         for (const p of sayfalar) {
           const dir = join(outDir, p.path)
           await mkdir(dir, { recursive: true })
-          await writeFile(join(dir, "index.html"), mod.renderPage(p, template))
+          await writeFile(join(dir, "index.html"), mod.renderPage(p, template, await ogGorsel(outDir, p.path)))
+        }
+        // Rehber yazıları (src/rehber/): aynı yöntemle, kendi şablonuyla
+        const rehberSablon = await readFile(join(outDir, "rehber/index.html"), "utf8")
+        const rehber = await server.ssrLoadModule("/src/rehber/render.tsx")
+        for (const p of rehber.buildRehber() as Array<{ path: string }>) {
+          const dir = join(outDir, p.path)
+          await mkdir(dir, { recursive: true })
+          await writeFile(join(dir, "index.html"), rehber.renderRehber(p, rehberSablon))
+          rehberSayisi++
         }
       } finally {
         await server.close()
@@ -60,8 +72,24 @@ export function seoSayfalari({ maxSayfa }: { maxSayfa: number }): Plugin {
       )
 
       const boyut = await klasorBoyutu(join(outDir, "liste"))
-      console.log(`  ✓ ${sayfalar.length} SEO sayfası · ${(boyut / 1024 / 1024).toFixed(1)} MB · ${Date.now() - t0} ms`)
+      console.log(`  ✓ ${sayfalar.length} SEO sayfası · ${(boyut / 1024 / 1024).toFixed(1)} MB · ${Date.now() - t0} ms · ${rehberSayisi} rehber sayfası`)
     },
+  }
+}
+
+/**
+ * Sayfanın paylaşım görseli (scripts/og_uret.py üretir, public/og/liste/ altında):
+ * /liste/antalya/ic-mimar/ → /og/liste/antalya/ic-mimar.jpg. Yoksa undefined, sayfa genel görseli kullanır.
+ */
+async function ogGorsel(outDir: string, path: string): Promise<string | undefined> {
+  const parca = path.replace(/^\/liste\//, "").replace(/\/$/, "")
+  if (!parca || parca.startsWith("sektor/")) return undefined
+  const rel = `/og/liste/${parca}.jpg`
+  try {
+    await access(join(outDir, rel))
+    return rel
+  } catch {
+    return undefined
   }
 }
 

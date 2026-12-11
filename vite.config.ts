@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig, minify, transformWithOxc, type Plugin } from "vite"
 import { seoSayfalari } from "./seo-sayfalari.ts"
+import { SSS_EN, SSS_TR, sssJsonLd } from "./src/site/sss.ts"
 
 const page = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 
@@ -84,6 +85,19 @@ function tweetSilTool(): Plugin {
   }
 }
 
+/** Firma Listesi sayfalarına SSS yapılandırılmış verisini ekler (metin: src/site/sss.ts). */
+function sssVerisi(): Plugin {
+  return {
+    name: "kheshig:sss",
+    transformIndexHtml(html, ctx) {
+      const p = ctx.path.replace(/\\/g, "/")
+      const sorular = p.includes("/firma-listesi/") ? SSS_TR : p.includes("/en/business-lists/") ? SSS_EN : null
+      if (!sorular) return html
+      return [{ tag: "script", attrs: { type: "application/ld+json" }, children: JSON.stringify(sssJsonLd(sorular)).replace(/</g, "\\u003c"), injectTo: "head" }]
+    },
+  }
+}
+
 /** İl+sektör SEO sayfası sayısı: her ilden en büyük 5 (en fazla 405), kalanı Türkiye geneli en büyükler. */
 const MAX_SAYFA = 500
 
@@ -91,7 +105,7 @@ const MAX_SAYFA = 500
 // GitHub Pages /hakkimda/ adresini hakkimda/index.html olarak sunar.
 // Yeni sayfa eklerken buraya da bir satır ekle.
 export default defineConfig({
-  plugins: [react(), tailwindcss(), tweetSilTool(), analytics(), themeBoot(), seoSayfalari({ maxSayfa: MAX_SAYFA })],
+  plugins: [react(), tailwindcss(), tweetSilTool(), analytics(), themeBoot(), sssVerisi(), seoSayfalari({ maxSayfa: MAX_SAYFA })],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
@@ -112,6 +126,7 @@ export default defineConfig({
         ornek: page("./ornek/index.html"),
         // /liste/ altındaki il ve sektör sayfalarının şablonu (seo-sayfalari.ts)
         liste: page("./liste/index.html"),
+        rehber: page("./rehber/index.html"),
         // İngilizce site: aynı bileşenler, <html lang="en">
         en_home: page("./en/index.html"),
         en_products: page("./en/products/index.html"),
