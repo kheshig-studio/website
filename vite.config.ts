@@ -13,7 +13,7 @@ const page = (p: string) => fileURLToPath(new URL(p, import.meta.url))
  * Cloudflare → Analytics & Logs → Web Analytics → kheshig.studio → JS snippet içindeki
  * "token" değerini buraya yaz. Boşken siteye hiçbir kod eklenmez. Token gizli değildir.
  */
-const CF_ANALYTICS_TOKEN = ""
+const CF_ANALYTICS_TOKEN = "be936be3ab22435ab141f550d046e771"
 
 function analytics(): Plugin {
   return {
