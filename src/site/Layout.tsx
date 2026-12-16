@@ -231,6 +231,8 @@ function Footer() {
           {isEn && <a className={link} href={href("b2b")}>B2B lead lists</a>}
           {!isEn && <a className={link} href="/liste/">Firma listeleri</a>}
           {!isEn && <a className={link} href="/rehber/">Rehber</a>}
+          {!isEn && <a className={link} href="/harita/">Sektör haritası</a>}
+          {!isEn && <a className={link} href="/whatsapp/">Excel'den WhatsApp</a>}
           <a className={link} href={href("cases")}>{t("Örnek işler", "Case studies")}</a>
           <a className={link} href={href("games")}>{t("Oyunlar", "Games")}</a>
           <a className={link} href={href("about")}>{t("Hakkımda", "About")}</a>

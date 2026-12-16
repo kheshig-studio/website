@@ -127,6 +127,8 @@ export default defineConfig({
         // /liste/ altındaki il ve sektör sayfalarının şablonu (seo-sayfalari.ts)
         liste: page("./liste/index.html"),
         rehber: page("./rehber/index.html"),
+        harita: page("./harita/index.html"),
+        whatsapp: page("./whatsapp/index.html"),
         // İngilizce site: aynı bileşenler, <html lang="en">
         en_home: page("./en/index.html"),
         en_products: page("./en/products/index.html"),

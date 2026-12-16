@@ -8,6 +8,7 @@ Kullanım:
 Çıktılar:
     data/seo/listeler.json   build sırasında sayfaları üretmek için (ayrıntı: data/seo/README.md)
     data/seo/sektorler.json  sitedeki sektör öneri listesi için (slug + ad)
+    public/veri/harita.json  Türkiye sektör haritası (/harita/) için tüm il × sektör sayıları
 
 Kurallar:
   - Telefonu boş kayıtlar sayılmaz.
@@ -27,6 +28,7 @@ from datetime import date
 from pathlib import Path
 
 ESIK = 20
+HARITA_MIN_IL = 60  # /harita/: en az bu kadar ilde kaydı olan sektörler gösterilir
 ILCE_SAYISI = 5
 HARIC = ("eczane", "avukat", "kres", "anaokulu", "klinik", "medikal")
 
@@ -148,7 +150,33 @@ def main() -> None:
         encoding="utf-8",
     )
 
+    # Türkiye sektör haritası (/harita/) için il × sektör sayıları, eşiksiz.
+    # Yalnızca en az HARITA_MIN_IL ilde kaydı olan sektörler: daha azı çoğunlukla
+    # birkaç ilde yapılmış kısmi taramadır, haritada "başka ilde yok" gibi görünür.
+    # Tarayıcı indirir, o yüzden sıkışık: diziler ve sıra numaraları.
+    kapsam: dict[str, int] = defaultdict(int)
+    for (_il, sektor) in kombi:
+        kapsam[sektor] += 1
+    harita_sek = [x for x in sektorler if kapsam[x["sektor"]] >= HARITA_MIN_IL]
+    il_sira = {x["il"]: i for i, x in enumerate(iller)}
+    sek_sira = {x["sektor"]: i for i, x in enumerate(harita_sek)}
+    harita_k: dict[int, list] = defaultdict(list)
+    for (il, sektor), k in kombi.items():
+        if sektor in sek_sira:
+            harita_k[sek_sira[sektor]].append([il_sira[il], k["toplam"], k["sitesiz"]])
+    harita = {
+        "olusturma": date.today().isoformat(),
+        "min_il": HARITA_MIN_IL,
+        "iller": [[x["il_slug"], x["il"], x["toplam"], x["sitesiz"]] for x in iller],
+        "sektorler": [[x["sektor_slug"], x["sektor"], x["toplam"], x["sitesiz"]] for x in harita_sek],
+        "k": {str(i): sorted(v) for i, v in sorted(harita_k.items())},
+    }
+    harita_dir = Path(__file__).resolve().parent.parent / "public" / "veri"
+    harita_dir.mkdir(parents=True, exist_ok=True)
+    (harita_dir / "harita.json").write_text(json.dumps(harita, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
     print(f"{len(iller)} il, {len(sektorler)} sektör, {len(kombinasyonlar)} kombinasyon (>= {ESIK} firma)")
+    print(f"Harita: {len(harita_sek)} sektör (en az {HARITA_MIN_IL} ilde kaydı olan)")
     print(f"Toplam sayılan kayıt: {sum(v['toplam'] for v in il_top.values())}")
     if atlanan:
         print("Dışarıda bırakılan sektörler:", ", ".join(f"{k} ({v})" for k, v in sorted(atlanan.items())))

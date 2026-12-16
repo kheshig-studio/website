@@ -29,6 +29,23 @@
   --color-on-night: #f3f0e8;
 }
 
+/* Sektör haritası (/harita/): tek ton sıralı rampa (açık → koyu), boş karo
+   ve her basamakta okunur karo yazısı. @theme dışında: Tailwind kullanılmayan
+   tema değişkenlerini çıktıdan atar, bunlar style ile kullanılıyor. */
+:root {
+  --color-h0: #f1e1da;
+  --color-h1: #e4b0a3;
+  --color-h2: #cc6e60;
+  --color-h3: #a6332b;
+  --color-h4: #6b0c08;
+  --color-h-bos: #e3dfd3;
+  --color-ht0: #16150f;
+  --color-ht1: #16150f;
+  --color-ht2: #16150f;
+  --color-ht3: #fbfaf6;
+  --color-ht4: #fbfaf6;
+}
+
 /* ── Gece modu ───────────────────────────────────────────────
    Varsayılan: işletim sisteminin tercihi. Menüdeki düğme seçimi
    <html data-theme="light|dark"> olarak yazar ve tarayıcıda hatırlanır.
@@ -44,6 +61,17 @@
   --color-brand: #e0574d;
   --color-night: #0c0b0a;
   --color-night-line: #2a2823;
+  --color-h0: #3b2623;
+  --color-h1: #5f2c26;
+  --color-h2: #8e352b;
+  --color-h3: #c24a3e;
+  --color-h4: #f08273;
+  --color-h-bos: #24221e;
+  --color-ht0: #ece8df;
+  --color-ht1: #ece8df;
+  --color-ht2: #ece8df;
+  --color-ht3: #fbfaf6;
+  --color-ht4: #16150f;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -57,6 +85,17 @@
     --color-brand: #e0574d;
     --color-night: #0c0b0a;
     --color-night-line: #2a2823;
+  --color-h0: #3b2623;
+  --color-h1: #5f2c26;
+  --color-h2: #8e352b;
+  --color-h3: #c24a3e;
+  --color-h4: #f08273;
+  --color-h-bos: #24221e;
+  --color-ht0: #ece8df;
+  --color-ht1: #ece8df;
+  --color-ht2: #ece8df;
+  --color-ht3: #fbfaf6;
+  --color-ht4: #16150f;
   }
 }
 

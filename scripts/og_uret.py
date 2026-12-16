@@ -185,6 +185,29 @@ def main() -> None:
             [f"{il_sektor[il['il_slug']]} sektör", "Telefonlu, Excel"],
         )
         n += 1
+    # Ücretsiz araçların kartları (/harita/, /whatsapp/)
+    harita_sektor = len(json.loads((KOK / "public" / "veri" / "harita.json").read_text(encoding="utf-8"))["sektorler"])
+    top = sum(il["toplam"] for il in v["iller"])
+    sitesiz = sum(il["sitesiz"] for il in v["iller"])
+    kart(
+        CIKTI.parent / "harita.jpg",
+        "Ücretsiz araç",
+        "Türkiye",
+        "sektör haritası",
+        sayi(top),
+        "işletme",
+        [f"{harita_sektor} sektör, 81 il", f"Web sitesi olmayan: %{round(sitesiz / top * 100)}"],
+    )
+    kart(
+        CIKTI.parent / "whatsapp.jpg",
+        "Ücretsiz araç",
+        "Excel'den",
+        "WhatsApp mesajı",
+        "Tek tık",
+        "her satıra",
+        ["Dosya tarayıcıda kalır", ".xlsx ve .csv"],
+    )
+
     boyut = sum(p.stat().st_size for p in CIKTI.rglob("*.jpg"))
     print(f"{n} görsel, {boyut / 1024 / 1024:.1f} MB: {CIKTI}")
 

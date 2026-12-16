@@ -245,6 +245,46 @@ export const FREE: Product[] = [
     },
   },
   {
+    slug: "sektor-haritasi",
+    name: "Türkiye Sektör Haritası",
+    kind: "Web aracı",
+    tagline: "139 sektörde il il işletme sayısı ve web sitesi olmayan oranı.",
+    description:
+      "Bir sektör seçin, 81 ilin haritası renklensin: hangi ilde kaç işletme var, kaçının web sitesi yok. Seçtiğiniz haritayı paylaşmak için görsel olarak indirebilirsiniz.",
+    features: ["139 sektör, 81 il", "Sitesi olmayan oranı", "Instagram boyutunda PNG"],
+    href: "/harita/",
+    cta: "Haritayı aç",
+    en: {
+      name: "Türkiye Business Map",
+      kind: "Web tool",
+      tagline: "Business counts by province for 139 sectors, and how many have no website.",
+      description:
+        "Pick a sector and all 81 provinces of Türkiye are colored by business count or by the share without a website. Download any map as an image. The interface is in Turkish.",
+      features: ["139 sectors, 81 provinces", "Share without a website", "Downloadable PNG"],
+      cta: "Open the map (Turkish)",
+    },
+  },
+  {
+    slug: "excel-whatsapp",
+    name: "Excel'den WhatsApp",
+    kind: "Tarayıcı aracı",
+    tagline: "Listenizdeki her satıra kendi adıyla hazır WhatsApp mesajı.",
+    description:
+      "Excel ya da CSV listenizi yükleyin, mesajınızı bir kez yazın; her satır için ad ve diğer sütunlarla doldurulmuş mesajı tek tıkla WhatsApp'ta açın. Dosya tarayıcınızda kalır.",
+    features: ["Kişiye özel mesaj: {Firma}, {İlçe}…", "Açılanları işaretler, sıradakini açar", "Dosya sunucuya gitmez"],
+    href: "/whatsapp/",
+    cta: "Aracı aç",
+    en: {
+      name: "Excel to WhatsApp",
+      kind: "Browser tool",
+      tagline: "A personalized WhatsApp message for every row of your list.",
+      description:
+        "Upload an Excel or CSV list, write your message once, and open a personalized WhatsApp chat for each row in one click. Your file never leaves the browser. The interface is in Turkish.",
+      features: ["Placeholders from your columns", "Tracks which chats you opened", "No upload: runs in the browser"],
+      cta: "Open the tool (Turkish)",
+    },
+  },
+  {
     slug: "videohunter",
     name: "VideoHunter",
     kind: "Masaüstü",
