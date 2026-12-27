@@ -6,8 +6,8 @@
   <title>Nöbetçi — Kheshig Studio</title>
   <meta name="description" content="Seni izleyen ve alışkanlıklarını öğrenen bir rakibe karşı 1v1 nişancı. Kheshig Studio prototipi." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f0e8'/%3E%3Cpath d='M3 16 Q16 4 29 16 Q16 28 3 16Z' fill='%2316150f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%238a0f0b'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-D2APlDJS.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cjg816VG.css">
+  <script type="module" crossorigin src="./assets/index-D9Px7C-9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-0rCmkb9u.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -74,7 +74,7 @@
     <div class="weap">
       <div id="ammo">28 / 28</div>
       <div class="slots"><span id="slot-0">1 <b id="slot-0-n">TÜFEK</b></span><span id="slot-1">2 <b id="slot-1-n">POMPALI</b></span></div>
-      <div class="dash"><span>Q</span><div class="dash-bar"><i id="dash-fill"></i></div></div>
+      <div id="dash" class="dash"><span id="dash-key">F</span><div class="dash-bar"><i id="dash-fill"></i></div></div>
     </div>
     <div id="dmgnums"></div>
     <div id="scope" class="scope hidden"><i class="sh"></i><i class="sv"></i></div>
@@ -161,6 +161,8 @@
 
       <h3 data-tr="Görüntü" data-en="Display">Görüntü</h3>
       <label class="set"><span data-tr="Yatay görüş açısı (FOV)" data-en="Horizontal FOV">Yatay görüş açısı (FOV)</span><input id="set-fov" type="range" min="70" max="125" step="1" /><output id="set-fov-v"></output></label>
+      <label class="set"><span data-tr="Görünüm" data-en="Look">Görünüm</span>
+        <select id="set-look"><option value="ink" data-tr="Mürekkep" data-en="Ink">Mürekkep</option><option value="tactical" data-tr="Taktik (deneme)" data-en="Tactical (trial)">Taktik (deneme)</option></select><output></output></label>
       <label class="set"><span data-tr="Grafik kalitesi" data-en="Graphics quality">Grafik kalitesi</span>
         <select id="set-quality"><option value="low" data-tr="Düşük" data-en="Low">Düşük</option><option value="med" data-tr="Orta" data-en="Medium">Orta</option><option value="high" data-tr="Yüksek" data-en="High">Yüksek</option></select><output></output></label>
       <label class="set"><span data-tr="Çözünürlük ölçeği" data-en="Resolution scale">Çözünürlük ölçeği</span><input id="set-scale" type="range" min="0.5" max="1" step="0.05" /><output id="set-scale-v"></output></label>
